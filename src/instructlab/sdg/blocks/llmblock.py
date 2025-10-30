@@ -156,7 +156,6 @@ class LLMBlock(Block):
     # 2. Non-empty string - the pipeline has specified a custom model prompt
     # 3. Empty string - the pipeline has specified that no model prompt is needed
     def _format_prompt(self, sample: Dict) -> str:
-        prompt_templated_str = self.prompt_template.render(sample).strip()
 
         model_prompt = None
         if self.model_prompt is None:
